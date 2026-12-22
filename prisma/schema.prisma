@@ -1,0 +1,31 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model EmployeeRecord {
+  id                 String   @id @default(cuid())
+  nik                String   @unique
+  name               String
+  gender             String   @default("Male")
+  status             String   @default("Permanent")
+  division           String   @default("Production")
+  dept               String   @default("OPR_Production Ice Cream")
+  location           String   @default("Sukabumi")
+  month              String   @default("Apr")
+  year               String   @default("2026")
+  basicSalary        Float    @default(7500000)
+  otHours            Float    @default(0)
+  otAmount           Float    @default(0)
+  medicalAmount      Float    @default(0)
+  medicalType        String   @default("Outpatient")
+  irregularBonus     Float    @default(0)
+  workingHoursPerDay Float    @default(8.5)
+  attendanceStatus   String   @default("Hadir")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
